@@ -9,12 +9,12 @@
                 <p class="mb-0">Enter your email and password to sign in</p>
               </div>
               <div class="card-body">
-                <form role="form" @submit.prevent="submitForm">
+                <form role="form">
                   <div class="mb-3">
-                    <input type="email" class="form-control form-control-lg" placeholder="Email" aria-label="Email" aria-describedby="email-addon" v-model="email">
+                    <input type="email" class="form-control form-control-lg" placeholder="Email" aria-label="Email" aria-describedby="email-addon">
                   </div>
                   <div class="mb-3">
-                    <input type="email" class="form-control form-control-lg" placeholder="Password" aria-label="Password" aria-describedby="password-addon" v-model="password">
+                    <input type="email" class="form-control form-control-lg" placeholder="Password" aria-label="Password" aria-describedby="password-addon">
                   </div>
                   <div class="form-check form-switch">
                     <input class="form-check-input" type="checkbox" id="rememberMe">
@@ -56,10 +56,7 @@ import axios from "axios";
 export default {
   name: "Login",
   data() {
-    return {
-      email: '',
-      password: ''
-    };
+    return {};
   },
   methods: {
     login() {
@@ -67,7 +64,7 @@ export default {
       if (this.$route.query.redirect) {
         redirect = decodeURIComponent(this.$route.query.redirect);
       }
-      auth.login({}, redirect);
+      auth.login({username: this.username, password: this.password}, redirect);
     },
     submitForm(e) {
       const formData = {
