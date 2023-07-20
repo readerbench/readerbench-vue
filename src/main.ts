@@ -7,7 +7,10 @@ import store from './store';
 import PrimeVue from 'primevue/config';
 import Button from 'primevue/button';
 import TieredMenu from 'primevue/tieredmenu';
-
+import InputText from 'primevue/inputtext';
+import Password from 'primevue/password';
+import Divider from 'primevue/divider';
+import Checkbox from 'primevue/checkbox';
 import DataTable from "primevue/datatable";
 import Column from "primevue/column";
 import Avatar from 'primevue/avatar';
@@ -25,6 +28,8 @@ import "primevue/resources/themes/saga-blue/theme.css";
 import "primevue/resources/primevue.min.css";
 import "primeicons/primeicons.css";
 import Dropdown from 'primevue/dropdown';
+import Focustrap from 'primevue/focustrap';
+
 
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
@@ -52,11 +57,16 @@ createApp(App)
   .component('DataTable', DataTable)
   .component('Column', Column)
   .component('Dropdown', Dropdown)
+  .component('InputText', InputText)
+  .component('Password', Password)
+  .component('Divider', Divider)
+  .component('Checkbox', Checkbox)
 
   // Required for PrimeVue Toast
   .component('Toast', Toast)
   .use(PrimeVue)
   .use(ToastService)
+  .directive('focustrap', Focustrap)
 
   .use(store)
   .use(router)

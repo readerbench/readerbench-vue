@@ -22,6 +22,9 @@
                   <div class="text-center">
                     <button type="button" class="btn btn-lg bg-gradient-primary btn-lg w-100 mt-4 mb-0" @click="login(), greet()">Sign in</button>
                   </div>
+                  <div class="text-center">
+                    <button type="button" class="btn btn-lg bg-gradient-primary btn-lg w-100 mt-4 mb-0" @click="register()">Sign up</button>
+                  </div>
                 </form>
               </div>
               <div class="card-footer text-center pt-0 px-lg-2 px-1">
@@ -112,6 +115,12 @@ export default {
       }
       
       auth.dummy_successful_login({username: this.username, password: this.password}, redirect, this.onLoginSuccess, this.onLoginFail);
+    },
+    register() {
+      let redirect = "/register";
+      if (this.$route.query.redirect) {
+        redirect = decodeURIComponent(this.$route.query.redirect);
+      }
     },
     onLoginSuccess(response) {
       this.toastService && this.toastService.success('Welcome to ReaderBench!', 'Hi, ' + response);

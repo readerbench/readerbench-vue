@@ -10,6 +10,11 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/views/TextAnalysisView.vue')
   },
   {
+    path: '/register',
+    name: 'register',
+    component: () => import('@/views/Register.vue')
+  },
+  {
     path: '/',
     name: 'home',
     component: HomeView
