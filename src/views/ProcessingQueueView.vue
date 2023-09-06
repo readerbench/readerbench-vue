@@ -233,7 +233,12 @@ export default {
             if (task_type == 7) return "Diacritics";
             if (task_type == 8) return "Answer generation";
             if (task_type == 9) return "Test generation";
+            if (task_type == 10) return "Keywords";
         },
+
+        // Convert timestamp to client timezone
+        
+
         convertTimestampToDateAndHour(timestamp) {
             const milliseconds = timestamp * 1000; // Convert timestamp to milliseconds
             const dateObject = new Date(milliseconds);
