@@ -11,9 +11,7 @@
         <Table :data="tableInputData" :isScrollable="true" :withCustomBody="true">
             <template #column="{ rowData, currentColumnData }">
                 <div v-if="currentColumnData.key == 'id'">
-                    <a href="">
                         <span>{{ rowData[currentColumnData.key] }}</span>
-                    </a>
                 </div>
 
                 <div v-else-if="currentColumnData.key == 'status'">
@@ -62,7 +60,7 @@
                         Check Result
                     </button>
                     <button v-else-if="rowData.status === 3 && rowData.task_type !== 1 && rowData.task_type !== 3" class="btn btn-primary btn-sm m-1 action-button" @click="
-                            rowData.actions[0].action(rowData.id)
+                            rowData.actions[0].action(rowData)
                             ">
                         Perform Action
                     </button>
@@ -109,6 +107,25 @@ export default {
                     styleClass: "btn-outline-danger",
                     action: this.deleteJob,
                 },
+                {
+                    name: "Predict",
+                    styleClass: "btn-primary",
+                    action: (id) => {
+                        let model = this.tableContent.filter((model) => {
+                            return model['id'] === id;
+                        })[0]
+
+                        let modelStr = JSON.stringify(model)
+                        let modelB64 = btoa(modelStr)
+
+                        this.$router.push({
+                            path: `/models/${id}/prediction`,
+                            query: {
+                                data: modelB64
+                            }
+                        })
+                    },
+                }
             ],
             tableInputData: [],
             toastService: inject(TOAST_SERVICE),
@@ -237,7 +254,6 @@ export default {
         },
 
         // Convert timestamp to client timezone
-        
 
         convertTimestampToDateAndHour(timestamp) {
             const milliseconds = timestamp * 1000; // Convert timestamp to milliseconds
