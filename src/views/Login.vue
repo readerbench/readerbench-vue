@@ -113,12 +113,14 @@ export default {
         redirect = decodeURIComponent(this.$route.query.redirect);
       }
 
-      auth.dummy_successful_login({username: this.username, password: this.password}, redirect, this.onLoginSuccess, this.onLoginFail);
+      auth.login({username: this.username, password: this.password}, redirect, this.onLoginSuccess, this.onLoginFail);
+      // auth.dummy_successful_login({username: this.username, password: this.password}, redirect, this.onLoginSuccess, this.onLoginFail);
     },
     onLoginSuccess(response) {
-      this.toastService && this.toastService.success('Welcome to ReaderBench!', 'Hi, ' + response.username);
+      this.toastService && this.toastService.success('Welcome to ReaderBench!', 'Hi, ' + response);
     },
     onLoginFail(error) {
+      console.log(error)
       this.toastService && this.toastService.error(error.response.data.error_description, 'Login failed');
     },
     submitForm(e) {
