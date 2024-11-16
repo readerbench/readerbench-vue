@@ -5,6 +5,9 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
+    "production": "vue-cli-service serve --mode production",
+    "pregenerate-icons": "npm list vue-pwa-asset-generator -g || npm i vue-pwa-asset-generator -g",
+    "generate-icons": "vue-asset-generate -a ./public/favicon.svg --no-manifest",
     "test:unit": "vue-cli-service test:unit",
     "test:e2e": "vue-cli-service test:e2e",
     "lint": "vue-cli-service lint"
