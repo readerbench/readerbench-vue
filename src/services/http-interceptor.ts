@@ -4,8 +4,7 @@ import router from "@/router";
 
 export function httpInterceptor() {
   axios.interceptors.request.use(async (request) => {
-    // TODO: read from env variable
-    request.baseURL = "https://readerbench.com/api/v2";
+    request.baseURL = `${process.env.VUE_APP_READERBENCH_API_BASE_URL}`;
     request.headers = request.headers ?? {};
 
     if (request.data) {
@@ -13,7 +12,7 @@ export function httpInterceptor() {
         return request;
       }
 
-      if (request.data.grant_type && request.data.grant_type == "password") {
+      if (request.data.grant_type && request.data.grant_type == "authorization_code") {
         return request;
       }
     }
@@ -44,38 +43,11 @@ export function httpInterceptor() {
         });
       } catch (error) {
         auth.clearLocalStorage();
-
-        // Redirect to login page
-        router.push({ path: "/login", hash: "#session_expired" });
-
+        router.push({ path: "/", hash: "#session_expired" });
         return Promise.reject("Your session has expired. Please log in again to continue.");
       }
     }
 
     return request;
   });
-
-  //TODO: Could cause problems if 401 status is not emitted due to using an invalid token -> to check
-  // axios.interceptors.response.use(
-  //   (response) => {
-  //     return response;
-  //   },
-  //   (error) => {
-  //     if (error.response) {
-  //       const status = error.response.status;
-
-  //       if (status === 401) {
-  //         // Handle error due to invalid token usage
-  //         auth.clearLocalStorage();
-
-  //         // Redirect to login page
-  //         router.push({ path: "/login", hash: "#session_expired" });
-
-  //         return Promise.reject("Your session has expired. Please log in again to continue.");
-  //       }
-  //     }
-
-  //     return Promise.reject(error);
-  //   }
-  // );
 }

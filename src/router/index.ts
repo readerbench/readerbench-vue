@@ -12,7 +12,10 @@ const routes: Array<RouteRecordRaw> = [
   {
     path: '/models',
     name: 'models',
-    component: () => import('../views/ModelsView.vue')
+    component: () => import('../views/ModelsView.vue'),
+    meta: {
+      requiresAuth: true,
+    },
   },
   {
     path: '/services',
@@ -25,14 +28,9 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('../views/People.vue')
   },
   {
-    path: '/login',
-    name: 'login',
-    component: () => import('@/views/Login.vue')
-  },
-  {
-    path: '/sign-up',
-    name: 'sign-up',
-    component: () => import('@/views/SignUp.vue')
+    path: '/authorized',
+    name: 'authorized',
+    component: () => import('@/views/Authorized.vue')
   },
   {
     path: '/projects',
@@ -69,21 +67,33 @@ const routes: Array<RouteRecordRaw> = [
     path: '/datasets',
     name: 'datasets',
     component: () => import('@/views/DatasetsView.vue'),
+    meta: {
+      requiresAuth: true,
+    }
   },
   {
     path: '/datasets/:dataset_id',
     name: 'dataset',
-    component: () => import('@/views/DatasetView.vue')
+    component: () => import('@/views/DatasetView.vue'),
+    meta: {
+      requiresAuth: true,
+    },
   },
   {
     path: '/processing-queue',
     name: 'processingqueue',
     component: () => import('@/views/ProcessingQueueView.vue'),
+    meta: {
+      requiresAuth: true,
+    },
   },
   {
     path: '/profile',
     name: 'userprofileView',
     component: () => import('@/views/UserProfileView.vue'),
+    meta: {
+      requiresAuth: true,
+    },
   },
   {
     path: '/services/stt',
@@ -105,6 +115,9 @@ const routes: Array<RouteRecordRaw> = [
     path: '/models/:id/prediction',
     name: 'modelpredictionview',
     component: () => import('@/views/ModelPredictionView.vue'),
+    meta: {
+      requiresAuth: true,
+    },
   }
 ]
 
@@ -115,13 +128,13 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
   const route: RouteRecordNormalized = first(to.matched);
-
   if (!isNil(route)) {
     if (route.meta.requiresAuth && !auth.isAuthenticated()) {
       const location: RouteLocationRaw = {
-        name: 'login',
+        name: 'home',
         query: {
           redirect: encodeURIComponent(to.fullPath),
+          sessionExpired: 'true'
         }
       };
       return next(location);
