@@ -13,6 +13,19 @@ export default {
     return !isNil(token);
   },
 
+  get_user_details() {
+    const apiUserDetailsPath =
+      process.env.VUE_APP_READERBENCH_API_USER_DETAILS_ENDPOINT;
+
+    if (!apiUserDetailsPath) {
+      throw new Error(
+        "API User details path is not defined in environment variables"
+      );
+    }
+
+    return axios.get(apiUserDetailsPath);
+  },
+
   get_access_token(
     creds,
     redirect: string,
@@ -26,7 +39,7 @@ export default {
       redirect_uri: creds.redirect_uri,
     };
 
-    const apiTokenPath = process.env.VUE_APP_READERBENCH_API_TOKEN_PATH;
+    const apiTokenPath = process.env.VUE_APP_READERBENCH_API_TOKEN_ENDPOINT;
 
     if (!apiTokenPath) {
       throw new Error("API Token path is not defined in environment variables");
@@ -45,7 +58,18 @@ export default {
           String(response.data.expires_in + Math.floor(Date.now() / 1000))
         );
 
-        onSuccess("user");
+        try {
+          const call_user_details = this.get_user_details()
+
+          call_user_details.then((response) => {
+            onSuccess(response.data.username);
+          })
+          .catch((error) => {
+            onError(error);
+          });
+        } catch (error) {
+          onError({response: {data: {error_description: error}}})
+        }
       })
       .catch((error) => {
         onError(error);
@@ -59,7 +83,7 @@ export default {
       refresh_token: localStorage.getItem("refresh_token"),
     };
 
-    const apiTokenPath = process.env.VUE_APP_READERBENCH_API_TOKEN_PATH;
+    const apiTokenPath = process.env.VUE_APP_READERBENCH_API_TOKEN_ENDPOINT;
 
     if (!apiTokenPath) {
       throw new Error("API Token path is not defined in environment variables");
@@ -92,7 +116,7 @@ export default {
       );
     }
 
-    axios.get(apiLogoutUrl,  { withCredentials: true }).then(() => {
+    axios.get(apiLogoutUrl, { withCredentials: true }).then(() => {
       this.clearLocalStorage();
       router.push({ path: "/", hash: "#logged_out" });
 

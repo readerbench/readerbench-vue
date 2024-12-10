@@ -97,7 +97,7 @@ export default {
   methods: {
     onGetTokenSuccess(response) {
       this.toastService &&
-        this.toastService.success("Welcome to ReaderBench!", "");
+        this.toastService.success("Welcome to ReaderBench!", `Hi, ${response}!`);
     },
     onGetTokenFail(error) {
       console.log(error);
