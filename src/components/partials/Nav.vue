@@ -343,7 +343,7 @@ export default {
   },
   methods: {
     redirectToLogin() {
-      window.location.href = process.env.VUE_APP_READERBENCH_API_LOGIN_URL;
+      auth.login(window);
     },
     toggle(event) {
       this.$refs.menu.toggle(event);

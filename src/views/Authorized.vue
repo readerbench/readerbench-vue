@@ -88,6 +88,7 @@ export default {
     const code = this.$route.query.code;
     const redirectUri = process.env.VUE_APP_REDIRECT_URI;
 
+    // Proceed to get the access token
     if (code) {
       auth.get_access_token({ code, redirect_uri: redirectUri }, "/", this.onGetTokenSuccess, this.onGetTokenFail);
     } else {
@@ -104,8 +105,10 @@ export default {
       this.toastService &&
         this.toastService.error(
           error.response.data.error_description,
-          "Get access token failed"
+          "Authorization failed"
         );
+      console.error("Get access token failed");
+      this.$router.push({ name: "home" });
     },
   },
 };

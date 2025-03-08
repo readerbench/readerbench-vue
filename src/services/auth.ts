@@ -1,6 +1,7 @@
 import { isNil } from "lodash";
 import router from "@/router";
 import axios from "axios";
+import { sha256 } from "js-sha256";
 
 interface Callback {
   (message: any): void;
@@ -32,11 +33,14 @@ export default {
     onSuccess: Callback,
     onError: Callback
   ) {
+    const code_verifier = localStorage.getItem("code_verifier");
+    localStorage.removeItem("code_verifier");
     const payload = {
       grant_type: "authorization_code",
       client_id: process.env.VUE_APP_CLIENT_ID,
       code: creds.code,
       redirect_uri: creds.redirect_uri,
+      code_verifier: code_verifier
     };
 
     const apiTokenPath = process.env.VUE_APP_READERBENCH_API_TOKEN_ENDPOINT;
@@ -105,6 +109,37 @@ export default {
       .catch((error) => {
         onError(error);
       });
+  },
+
+  login(window) {
+    // Generate code verifier
+    const code_verifier = Array.from({ length: 128 }, () =>
+      String.fromCharCode(Math.floor(Math.random() * 95) + 32)
+    ).join("");
+    localStorage.setItem("code_verifier", code_verifier);
+
+    // string of 64 hex characters -> 32 bytes -> 32 ascii characters
+    const code_verifier_hashed = sha256(code_verifier); 
+
+    // Because the code verifier is a string of 64 hex characters, 
+    // we need to convert it to a string of the corresponding ascii characters
+    // because btoa expects a string of ascii characters. Otherwise it will treat a hex character as an ascii character.
+    let code_verifier_hashed_ascii = "";
+    for (let i = 0; i < code_verifier_hashed.length; i += 2) {
+      const ascii_char = String.fromCharCode(parseInt(code_verifier_hashed.substring(i, i + 2), 16));
+      code_verifier_hashed_ascii += ascii_char;
+    }
+    const code_verifier_hashed_base64 = btoa(code_verifier_hashed_ascii);
+
+    // what this does is:
+    // 1. remove the padding characters '='
+    // 2. replace '+' with '-'
+    // 3. replace '/' with '_'
+    // this is because the base64url encoding is a variant of base64 encoding that uses URL and filename safe alphabet
+    const code_challenge = code_verifier_hashed_base64.replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+
+    // Redirect to the login page with the code challenge and the method used to generate it
+    window.location.href = process.env.VUE_APP_READERBENCH_API_LOGIN_URL + `&code_challenge=${code_challenge}` + `&code_challenge_method=S256`;
   },
 
   logout: function (callback?: Callback) {
