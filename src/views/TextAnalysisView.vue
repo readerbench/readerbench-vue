@@ -123,7 +123,7 @@ export default {
 				{
 					id: 4,
 					name: 'Keyword Extraction',
-					languages: [3,8],
+					languages: [1, 3, 8],
 					process: this.taService.getKeywords,
 					payloadTemplate: {
 						text: null,
