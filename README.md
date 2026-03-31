@@ -1,5 +1,11 @@
 # readerbench-vue
 
+### Local development
+
+```
+Please create a **.env.development.local** or **.env.local** file and overwrite the variables from .env to suit the local environment
+```
+
 ## Project setup
 ```
 npm install
